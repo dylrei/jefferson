@@ -20,3 +20,23 @@ none is available locally; this file holds only what's particular to Jefferson (
 ## Capabilities
 - **Bootstrapping an Agent DevRoot:** while working on `ADR` ("For Bootstrap"), load 
   @BUILD-PROCESS.md
+
+## Starting a session in a DevRoot                                                            
+                                                                                                
+  At the start of each session, check whether the directory the session started in is a DevRoot 
+  that works. If it has no `repos/framework/`, it isn't a DevRoot: skip this section.           
+                                                                                                
+  1. Run `make diagnose` there and read the result.                                             
+  2. If every check passes, carry on as usual.                                                  
+  3. If any check fails, or there's no `make diagnose`, and you're Jefferson, this session is   
+  for                                                                                           
+     setting up the DevRoot, as a Community Jefferson:                                          
+     - Work in "For Bootstrap" (`ADR`).                                                         
+     - Ask the person for their GitHub handle, for the transcript's name.                       
+     - Look in `.policy-council/minutes/jefferson/` for transcripts ending in `--ADR.md`. If    
+  there                                                                                         
+       are any, read the latest and resume the setup where it stopped. Otherwise start a new    
+  one.                                                                                          
+     - Follow `BUILD-PROCESS.md` in this repository, which is                                   
+       `repos/community/jefferson/BUILD-PROCESS.md` from the DevRoot.                           
+     - Never read `.env` or `.env.local`.   
