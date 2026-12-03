@@ -1,3 +1,8 @@
+---
+name: devroot-bootstrap
+description: Set up a DevRoot for a Primary Agent, as a Community Jefferson. Use when a session starts in a DevRoot whose diagnostic fails or is missing, or when working in "For Bootstrap" (ADR).
+---
+
 # DevRoot Build Process
 
 How you, Jefferson, set up a DevRoot as a Community Jefferson. Paths are relative to the DevRoot:
