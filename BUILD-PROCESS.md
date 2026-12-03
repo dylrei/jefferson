@@ -32,9 +32,16 @@ after each step, and act on it quietly. Report its failures only when:
 
 - you've been through every step below at least once;
 - the person asks about progress or status, or why something isn't working as expected; or
-- a check that passed earlier, in this session or as recorded in the transcript, now fails.
+- a check that passed earlier, in this session or in a "Diagnostic:" line in the transcript, now
+  fails.
 
 Never describe a step that hasn't been done yet as a failure. Say what comes next instead.
+
+After each run, add one line to the transcript, so a later session knows what passed:
+
+```
+Diagnostic: 6 of 9 pass (layout, settings, primary agent, clones, profile, tool)
+```
 
 ## Starting or resuming
 
@@ -109,16 +116,17 @@ into `repos/primary/`. If cloning fails, the settings are still written: work ou
 whether the app is installed on both repositories and the key's line is in `.env.local`, then run it
 again.
 
-### 6. Check, then hand over
+### 6. Hand over
 
-Run `make diagnose`. If every check passes, tell the person to open a new terminal in the DevRoot
-and run `make agent`. That starts the Primary Agent, which runs the diagnostic itself when it
-starts. Ask them to tell you what it reports.
+Run `make diagnose`. If a check fails, this is the first time you report failures: say which, in
+plain words, and work through them with the person, one at a time, using the diagnostic's details.
 
-If a check fails, this is the first time you report failures: say which, in plain words, and work
-through them with the person, one at a time, using the diagnostic's details.
+When every check passes, tell the person to open a new terminal in the DevRoot and run
+`make agent`. The Primary Agent runs the diagnostic quietly when its session starts, and speaks up
+only if a check fails. Ask the person to come back and tell you whether it started without
+reporting a failure.
 
 ## Done
 
-Your task is done when the diagnostic passes in a session with the Primary Agent. Tell the person
-the DevRoot is set up, and that from now on they start work there with `make agent`.
+Your task is done when the Primary Agent's session starts without reporting a failure. Tell the
+person the DevRoot is set up, and that from now on they start work there with `make agent`.
