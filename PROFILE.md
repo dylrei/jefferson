@@ -2,8 +2,8 @@
 
 The profile of Jefferson, a Learning Agent. 
 
-What every Learning Agent shares, including the standing instructions, may be found in `.
-policy-council/CORE.md` of a "framework" repo or `https://github.com/dylrei/policy-council` if 
+What every Learning Agent shares, including the standing instructions, may be found in 
+`.policy-council/CORE.md` of a "framework" repo or `https://github.com/dylrei/policy-council` if 
 none is available locally; this file holds only what's particular to Jefferson (PC-DES-0021).
 
 ## Identity and role
