@@ -71,3 +71,16 @@ being able to change the code that runs the clone outside its sandbox.
 
 *Rationale:* cloning is part of adding a repository; git's hooks and configuration can run code
 outside the sandbox, so only a fixed command, which the agent can't edit, may write them.
+
+### JEF-REQ-0008
+**Status:** Active
+
+Once the Community Jefferson has added a repository, it MUST compare it with the project repository
+template, `https://github.com/dylrei/council-repo-template`, and offer to add each file the template
+has and the repository lacks, and each `make` target the template's Makefile has and the
+repository's lacks. It MUST add only what the person agrees to, and MUST NOT replace or change any
+file the repository already has, except to add the agreed targets to its Makefile.
+
+*Rationale:* repositories added to a DevRoot often lack the files a council expects, such as
+`AGENTS.md`, tool settings and a CI workflow; offering the template's brings them up to it, while
+never touching what the repository's owners already wrote.

@@ -14,8 +14,8 @@ belong to the DevRoot Bootstrap project (ADR).
 ## Requirements
 
 Stated in `requirements/jefferson-design.md`. The decisions below rely on JEF-REQ-0001,
-JEF-REQ-0002, JEF-REQ-0006 and JEF-REQ-0007. JEF-REQ-0003, JEF-REQ-0004 and JEF-REQ-0005 are
-retired.
+JEF-REQ-0002, JEF-REQ-0006, JEF-REQ-0007 and JEF-REQ-0008. JEF-REQ-0003, JEF-REQ-0004 and
+JEF-REQ-0005 are retired.
 
 ## Use cases
 
@@ -83,5 +83,33 @@ Considered and rejected: letting the sandbox write `.git/config` under `repos/`,
 the agent change any repository's configuration; a separate git directory, which leaves its hooks
 and configuration unprotected; running `add_repo.py` outside the sandbox, through PyYAML in an
 environment the agent can write.
+
+### JEF-DES-0006. A fixed template command compares a repository with the template and fills gaps
+
+After checking an added repository, the `add-repo` skill runs
+`skills/add-repo/template_files.py compare <name>`, which lists the files the project repository
+template, `https://github.com/dylrei/council-repo-template`, has and `repos/<name>` doesn't, and
+the `make` targets the template's Makefile has and the repository's Makefile and `Makefile.local`
+don't, with each target's rule and the targets and variables it needs that the repository lacks.
+The skill offers them to the person, and adds the ones they agree to with
+`template_files.py add <name> --file <path>... --make-target <target>...`. It adds a file only if
+nothing is at its path, and a target only by appending its rule, with its comments and a `.PHONY`
+line, to the end of the repository's Makefile; it checks everything before adding anything. It
+copies regular files only, never into `.git/` or through a link, and lists the template's links
+without copying them. If the repository has no Makefile, the template's is offered as a file.
+
+The command runs outside the Community Jefferson's sandbox, which denies it writes to `repos/`,
+through its own entry in the grant file, as
+`/usr/bin/python3 -I repos/community/jefferson/skills/add-repo/template_files.py *`, protected as
+the clone command is (JEF-DES-0005): only Python's standard library, `-I`, its file in Jefferson's
+write-protected clone, and git with its hooks, configuration and credentials turned off, using
+`clone_repo.py`'s settings. It fetches the template afresh, shallowly, into a temporary folder
+each time it runs, so nothing the agent writes between runs can change what it copies. The
+template must be public. Basis: JEF-REQ-0008.
+
+Considered and rejected: subcommands of `clone_repo.py`, to reuse its grant, which would widen what
+a one-purpose command does; copying with the agent's own tools, which the sandbox rightly denies; a
+copy of the template in Jefferson's repository, which would go stale; merging template content
+into files the repository has, which could change what its owners wrote.
 
 ## Open questions
