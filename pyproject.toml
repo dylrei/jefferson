@@ -1,6 +1,7 @@
 [project]
 name = "jefferson"
-version = "0.1.0"
+# A placeholder that uv requires. Jefferson's version is its release tags (LA-DES-0008).
+version = "0.0.0"
 description = "Jefferson, a Learning Agent: its profile, design and skills."
 requires-python = ">=3.14"
 dependencies = [
