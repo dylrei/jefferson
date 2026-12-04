@@ -94,12 +94,11 @@ The app's private key stays outside every repository, readable only by its owner
 to add one line to `.env.local` in the DevRoot, creating the file if needed:
 
 ```
-<OWNER>_<AGENT>_GITHUB_APP_KEY=<path to the key>
+OWNER_GITHUB_APP_KEY=<path to the key>
 ```
 
-where `<OWNER>` is the account in the repositories' URLs and `<AGENT>` the agent's name, both in
-capitals, e.g. `DYLREI_JEFFERSON_GITHUB_APP_KEY`. The key file should be `chmod 600`. Wait until
-they say it's done; don't check the file yourself.
+The variable's name is the same in every DevRoot, as in `.env.local.example`. The key file should
+be `chmod 600`. Wait until they say it's done; don't check the file yourself.
 
 ### 4. The tool
 
