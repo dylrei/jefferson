@@ -111,15 +111,16 @@ session runs in as the default, but ask: it's a separate choice.
 Run:
 
 ```bash
-$DEVROOT configure --agent <name> --public <url> --private <url> \
+$DEVROOT configure --operator <handle> --agent <name> --public <url> --private <url> \
   --app-id <id> --installation-id <id> --login <login> --user-id <id> --tool <tool>
 ```
 
-Leave out identifiers that come from `github-app.env`. It writes `policy-council.yaml`, names the
-Primary Agent in `policy-council.md`, writes `.env.local.example`, and clones both repositories
-into `repos/primary/`. If cloning fails, the settings are still written: work out with the person
-whether the app is installed on both repositories and the key's line is in `.env.local`, then run it
-again.
+`--operator` is the GitHub handle the person gave at the start: the Primary Agent names it in its
+attribution lines (LA-DES-0031). Leave out identifiers that come from `github-app.env`. It writes
+`policy-council.yaml`, names the Primary Agent in `policy-council.md`, writes `.env.local.example`,
+and clones both repositories into `repos/primary/`. If cloning fails, the settings are still
+written: work out with the person whether the app is installed on both repositories and the key's
+line is in `.env.local`, then run it again.
 
 ### 6. Hand over
 
