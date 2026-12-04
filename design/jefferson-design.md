@@ -14,7 +14,8 @@ belong to the DevRoot Bootstrap project (ADR).
 ## Requirements
 
 Stated in `requirements/jefferson-design.md`. The decisions below rely on JEF-REQ-0001,
-JEF-REQ-0002 and JEF-REQ-0006. JEF-REQ-0003, JEF-REQ-0004 and JEF-REQ-0005 are retired.
+JEF-REQ-0002, JEF-REQ-0006 and JEF-REQ-0007. JEF-REQ-0003, JEF-REQ-0004 and JEF-REQ-0005 are
+retired.
 
 ## Use cases
 
@@ -64,5 +65,23 @@ clones afterwards, or gives the person the command when the sandbox stops it. Ba
 Considered and rejected: a top-level `repositories:` section, which `agent-gh` and the diagnostic
 wouldn't read; writing the file by hand; a command in the framework's `devroot.py`, which every
 Primary Agent would have.
+
+### JEF-DES-0005. A fixed clone command runs outside the Community Jefferson's sandbox
+
+`skills/add-repo/clone_repo.py` clones a public `https://github.com/` repository into an empty
+`repos/<name>`. The Community Jefferson's grant file lets that one command, run as
+`/usr/bin/python3 -I repos/community/jefferson/skills/add-repo/clone_repo.py <name> <url>`, run
+outside its sandbox, which otherwise stops `git clone` from writing `.git/config`. Nothing the agent
+can write changes what it does: it uses only Python's standard library, `-I` keeps Python from
+reading the environment or the current directory, the script is in Jefferson's clone, which the
+grant file denies the agent writes, and git gets a fixed `PATH`, an empty home, no configuration
+files, an empty template, no hooks, no credentials and HTTPS only. It's a separate script from
+`add_repo.py`, which needs PyYAML from an environment the agent could change. Basis:
+JEF-REQ-0007.
+
+Considered and rejected: letting the sandbox write `.git/config` under `repos/`, which would let
+the agent change any repository's configuration; a separate git directory, which leaves its hooks
+and configuration unprotected; running `add_repo.py` outside the sandbox, through PyYAML in an
+environment the agent can write.
 
 ## Open questions

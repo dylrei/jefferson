@@ -61,3 +61,13 @@ Primary Agent's repositories, whichever agent that is. Only the Community Jeffer
 *Rationale:* adding repositories comes up often, and the settings decide which repositories the
 agent gets tokens for. Every DevRoot has the Community Jefferson, while its Primary Agent is rarely
 Jefferson; provisioning DevRoots and repositories is the Community Jefferson's job.
+
+### JEF-REQ-0007
+**Status:** Active
+
+The Community Jefferson MUST be able to clone a repository it adds into `repos/<name>` itself,
+without the sandbox letting it write any repository's `.git/config` or `.git/hooks`, and without
+being able to change the code that runs the clone outside its sandbox.
+
+*Rationale:* cloning is part of adding a repository; git's hooks and configuration can run code
+outside the sandbox, so only a fixed command, which the agent can't edit, may write them.
