@@ -94,8 +94,11 @@ say why, and give the person the same command to run in their own terminal.
 
 ### 6. Check it
 
-Run `make diagnose`. The repository should pass the clones, tokens and git access checks. Then
-compare it with `repos/framework` and `repos/primary/public`, and report how it differs: its
-`AGENTS.md` and tool settings, permissions parity (`make agent-config-check DIR=repos/<name>`),
-pre-commit hooks, Makefile targets, tests and workflow, and `CODEOWNERS`. Report; don't change it
-unless the person asks.
+Run `make diagnose`. The repository should pass the clones check. The key, tokens and git access
+checks need the Primary Agent's key, which you never read, so they show `SKIP`; that's expected, not
+a failure. Ask the person to run `make diagnose` in their own terminal, and to tell you whether
+tokens and git access pass for the new repository; if they don't, the app most likely isn't
+installed on it (step 3). Then compare it with `repos/framework` and `repos/primary/public`, and
+report how it differs: its `AGENTS.md` and tool settings, permissions parity (`make
+agent-config-check DIR=repos/<name>`), pre-commit hooks, Makefile targets, tests and workflow, and
+`CODEOWNERS`. Report; don't change it unless the person asks.
