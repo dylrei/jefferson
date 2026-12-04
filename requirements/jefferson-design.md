@@ -49,3 +49,15 @@ Configuring the Primary Agent's privileges and guardrails MUST cover both Claude
 Vibe, and keep their permissions equivalent.
 
 *Rationale:* both tools are approved, and the framework expects their permissions to match.
+
+### JEF-REQ-0006
+**Status:** Active
+
+When a person asks, in a DevRoot, to add a repository, the Community Jefferson MUST ask for its
+folder name, which is its name, its URL and the GitHub App to use, choosing one already configured
+or guiding the person through creating one, and MUST record them in `policy-council.yaml` among the
+Primary Agent's repositories, whichever agent that is. Only the Community Jefferson MAY do so.
+
+*Rationale:* adding repositories comes up often, and the settings decide which repositories the
+agent gets tokens for. Every DevRoot has the Community Jefferson, while its Primary Agent is rarely
+Jefferson; provisioning DevRoots and repositories is the Community Jefferson's job.

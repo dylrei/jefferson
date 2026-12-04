@@ -13,8 +13,8 @@ belong to the DevRoot Bootstrap project (ADR).
 
 ## Requirements
 
-Stated in `requirements/jefferson-design.md`. The decisions below rely on JEF-REQ-0001 and
-JEF-REQ-0002. JEF-REQ-0003, JEF-REQ-0004 and JEF-REQ-0005 are retired.
+Stated in `requirements/jefferson-design.md`. The decisions below rely on JEF-REQ-0001,
+JEF-REQ-0002 and JEF-REQ-0006. JEF-REQ-0003, JEF-REQ-0004 and JEF-REQ-0005 are retired.
 
 ## Use cases
 
@@ -46,5 +46,23 @@ guardrails to match their preferences. It runs after the bootstrap, not as one o
 Jefferson offers it once the bootstrap is verified. It covers the DevRoot's project settings, the
 agent's grant file, sandboxing, and changes to the person's own user settings, for both Claude Code
 and Mistral Vibe. Basis: JEF-REQ-0003, JEF-REQ-0004, JEF-REQ-0005.
+
+### JEF-DES-0004. An `add-repo` skill, with its own command, adds a repository
+
+The Community Jefferson's `add-repo` skill asks for the repository's folder name, URL and GitHub
+App, one at a time, and records them with `skills/add-repo/add_repo.py`, which writes the repository
+under the Primary Agent's `repositories`, beside `public` and `private`, whichever agent that is,
+and a new app under `github_apps`. The command lives in Jefferson's repository, not the framework's,
+since only the Community Jefferson provisions repositories, in every DevRoot; it refuses unless
+it's run in a Community Jefferson's session (`POLICY_COUNCIL_ROLE=community`, set by
+`make jefferson` and `make setup`), which is a reminder, not a guardrail: the Primary Agent's
+own settings deny it the file (ADR). It checks the name and URL against
+those already used, checks the whole file with the framework's settings module when it's there,
+and shows the change with `--dry-run` before writing. It never clones or reads keys: the skill
+clones afterwards, or gives the person the command when the sandbox stops it. Basis: JEF-REQ-0006.
+
+Considered and rejected: a top-level `repositories:` section, which `agent-gh` and the diagnostic
+wouldn't read; writing the file by hand; a command in the framework's `devroot.py`, which every
+Primary Agent would have.
 
 ## Open questions
