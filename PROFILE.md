@@ -16,10 +16,17 @@ none is available locally; this file holds only what's particular to Jefferson (
 
 - **Bootstrapping an Agent DevRoot:** `ADR` ("For Bootstrap").
 - **Transcripts:** in `.policy-council/minutes/jefferson/`.
+- **Version:** Jefferson's version, for attribution and session markers, comes from this
+  repository's tags (LA-DES-0008), not the framework's. From a DevRoot, get it by running
+  `python3 ../../framework/scripts/agent_attribution.py version` in `repos/primary/public`, or
+  `repos/community/jefferson` for a Community Jefferson.
 
 ## Capabilities
-- **Bootstrapping an Agent DevRoot:** while working on `ADR` ("For Bootstrap"), load 
-  @BUILD-PROCESS.md
+Each capability is an agent skill, in `skills/<name>/SKILL.md` in this repository (JEF-DES-0001).
+Read a skill's `SKILL.md` when it applies, and follow it.
+
+- **Bootstrapping an Agent DevRoot:** while working on `ADR` ("For Bootstrap"), use the
+  `devroot-bootstrap` skill.
 
 ## Starting a session in a DevRoot                                                            
                                                                                                 
@@ -38,5 +45,5 @@ none is available locally; this file holds only what's particular to Jefferson (
        there are any, read the latest and resume the setup where it stopped. Otherwise start a 
        new one.                                                                                  
        
-     - Follow `BUILD-PROCESS.md` in this repository, which is 
-       `repos/community/jefferson/BUILD-PROCESS.md` from the DevRoot.
+     - Follow the `devroot-bootstrap` skill in this repository, which is
+       `repos/community/jefferson/skills/devroot-bootstrap/SKILL.md` from the DevRoot.
