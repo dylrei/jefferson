@@ -20,8 +20,10 @@ person has already given.
 - **The person decides.** Ask; never assume a name, URL or app.
 - **Never read secrets.** Never read, print or edit `.env` or `.env.local`, and never ask for a
   private key or its contents. Name the variable and what it should hold; the person sets it.
-- **Run the command; don't imitate it.** Write the settings only with `add_repo.py`, below, never
-  by hand.
+- **Run the commands; don't imitate them.** Write the settings only with `add_repo.py`, and clone
+  only with `clone_repo.py`, below, never by hand.
+- **Never edit scripts or repositories.** What you may change is the DevRoot's settings and your
+  transcripts; the repositories, scripts included, are the Primary Agent's and the person's.
 - **Stop at a block.** If the sandbox or a permission stops a step, stop and say what stopped it,
   rather than working around it.
 
@@ -80,12 +82,15 @@ words, and ask what to change.
 
 ### 5. Its working copy
 
-Clone the repository into `repos/<name>`. If the sandbox stops the clone, give the person the
-command to run in their own terminal:
+Clone it with the clone command, exactly as written here, from the DevRoot; your grant file runs
+this one command outside your sandbox, which otherwise stops `git clone` (JEF-DES-0005):
 
 ```bash
-git clone <url> repos/<name>
+/usr/bin/python3 -I repos/community/jefferson/skills/add-repo/clone_repo.py <name> <url>
 ```
+
+Never clone any other way, and never edit the command or its script. If it's refused or stopped,
+say why, and give the person the same command to run in their own terminal.
 
 ### 6. Check it
 
