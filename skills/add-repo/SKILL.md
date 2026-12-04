@@ -20,10 +20,14 @@ person has already given.
 - **The person decides.** Ask; never assume a name, URL or app.
 - **Never read secrets.** Never read, print or edit `.env` or `.env.local`, and never ask for a
   private key or its contents. Name the variable and what it should hold; the person sets it.
-- **Run the commands; don't imitate them.** Write the settings only with `add_repo.py`, and clone
-  only with `clone_repo.py`, below, never by hand.
+- **Run the commands; don't imitate them.** Write the settings only with `add_repo.py`, clone
+  only with `clone_repo.py`, and add the template's files only with `template_files.py`, below,
+  never by hand.
 - **Never edit scripts or repositories.** What you may change is the DevRoot's settings and your
-  transcripts; the repositories, scripts included, are the Primary Agent's and the person's.
+  transcripts; the repositories, scripts included, are the Primary Agent's and the person's. The
+  one exception is adding, with `template_files.py`, the template's files and `make` targets that
+  the person agrees to (step 7); it never replaces or changes a file that's there, except to append
+  targets to the Makefile.
 - **Stop at a block.** If the sandbox or a permission stops a step, stop and say what stopped it,
   rather than working around it.
 
@@ -102,3 +106,38 @@ installed on it (step 3). Then compare it with `repos/framework` and `repos/prim
 report how it differs: its `AGENTS.md` and tool settings, permissions parity (`make
 agent-config-check DIR=repos/<name>`), pre-commit hooks, Makefile targets, tests and workflow, and
 `CODEOWNERS`. Report; don't change it unless the person asks.
+
+### 7. Compare it with the template
+
+Compare it with the project repository template, `https://github.com/dylrei/council-repo-template`,
+with this command, exactly as written, from the DevRoot; your grant file runs it outside your
+sandbox, which otherwise stops you writing to `repos/` (JEF-DES-0006):
+
+```bash
+/usr/bin/python3 -I repos/community/jefferson/skills/add-repo/template_files.py compare <name>
+```
+
+It fetches the template and lists what the template has and the repository lacks: its missing
+files, and, when both have a Makefile, its missing `make` targets, each with its rule and any
+targets and variables it needs that the repository doesn't have. If nothing is missing, say so, and
+you're done.
+
+Otherwise, show the person the list and offer to add them: the files, which they may take all of
+or pick from, and then the targets, showing each one's rule and what it needs. For a repository
+that holds no code, such as transcripts, say that the template expects only `README.md`,
+`CODEOWNERS` and `.policy-council/minutes/` there. Never offer to replace a file that's there, or
+to change one, except to add targets to the Makefile. Add only what they agree to, with:
+
+```bash
+/usr/bin/python3 -I repos/community/jefferson/skills/add-repo/template_files.py add <name> \
+  --file <path> --file <path> --make-target <target>
+```
+
+with one `--file` per file and one `--make-target` per target. It checks everything first, and adds
+nothing if any can't be added. Then say what was added, and that it isn't committed: committing it
+is for the Primary Agent or the person, in the repository's own workflow.
+
+If either command is refused or stopped, say why, and stop. The likely causes: the grant file has no
+entry for it (the person adds `sandbox.excludedCommands` and a `permissions.allow` `Bash(...)` rule
+for `/usr/bin/python3 -I repos/community/jefferson/skills/add-repo/template_files.py *`), or the
+template isn't reachable.
