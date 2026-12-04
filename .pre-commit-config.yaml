@@ -1,0 +1,28 @@
+default_install_hook_types: [ pre-commit, commit-msg ]
+repos:
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  # Ruff version.
+  rev: v0.16.7
+  hooks:
+    # Run the linter.
+    - id: ruff-check
+      args: [ --fix ]
+    # Run the formatter.
+    - id: ruff-format
+- repo: local
+  hooks:
+    # Markdown lines at most 100 characters (frontmatter and URL lines exempt).
+    - id: markdown-line-length
+      name: markdown line length
+      language: python
+      entry: python scripts/md_line_length.py
+      types: [markdown]
+      # Council transcripts are kept verbatim, without formatting rules, and design artifacts
+      # are kept as their authors wrote them (PC-DES-0043).
+      exclude: ^(\.policy-council/minutes/|design/artifacts/)
+    # A council agent's commits end with its attribution line; people's commits always pass.
+    - id: agent-attribution
+      name: agent attribution
+      language: python
+      entry: python scripts/agent_attribution.py check-message
+      stages: [ commit-msg ]

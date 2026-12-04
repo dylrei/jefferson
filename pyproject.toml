@@ -3,11 +3,16 @@ name = "jefferson"
 version = "0.1.0"
 description = "Jefferson, a Learning Agent: its profile, design and skills."
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.3",
+]
 
 [dependency-groups]
 dev = [
+    "pre-commit",
     "pytest",
+    "pytest-cov",
 ]
 
 [tool.uv]
