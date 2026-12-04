@@ -27,17 +27,19 @@ holding a `SKILL.md` with `name` and `description` frontmatter. `PROFILE.md` nam
 tells the session to read its `SKILL.md` when it applies. No tool-specific directory or link is
 needed, so any approved tool can use the skills.
 
-Considered and rejected: `.agents/skills/` with a `.claude/skills` link, as the framework does, which
-leans toward particular tools; a `.claude/skills` link in the DevRoot, which needs a change to the
-framework's DevRoot template; passing the repository to the tool with `--add-dir`, which is specific
-to Claude Code. Basis: JEF-REQ-0001, JEF-REQ-0002.
+Considered and rejected: `.agents/skills/` with a `.claude/skills` link, as the framework does,
+which leans toward particular tools; a `.claude/skills` link in the DevRoot, which needs a change to
+the framework's DevRoot template; passing the repository to the tool with `--add-dir`, which is
+specific to Claude Code. Basis: JEF-REQ-0001, JEF-REQ-0002.
 
 ### JEF-DES-0002. `BUILD-PROCESS.md` becomes the `devroot-bootstrap` skill
 
 The DevRoot build process moves, with its text unchanged, to `skills/devroot-bootstrap/SKILL.md`,
 and `BUILD-PROCESS.md` is removed. `PROFILE.md` points to the skill. Basis: JEF-REQ-0001.
 
-### JEF-DES-0003. ~~Jefferson offers `devroot-permissions` once the bootstrap is verified~~ (retired: moved to ADR)
+### JEF-DES-0003. ~~Jefferson offers `devroot-permissions` once the bootstrap is verified~~
+
+Retired: moved to ADR.
 
 A `devroot-permissions` skill guides the person in setting the Primary Agent's privileges and
 guardrails to match their preferences. It runs after the bootstrap, not as one of its steps:
