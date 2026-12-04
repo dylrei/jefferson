@@ -28,7 +28,8 @@ person has already given.
 Commands, from the DevRoot:
 
 ```bash
-ADD="uv run --quiet --project repos/framework python repos/community/jefferson/skills/add-repo/add_repo.py"
+ADD="uv run --quiet --project repos/framework python"
+ADD="$ADD repos/community/jefferson/skills/add-repo/add_repo.py"
 $ADD apps                                            # the apps already configured
 $ADD add --name <name> --url <url> --app <app> --dry-run   # show the change
 $ADD add --name <name> --url <url> --app <app>       # write it
