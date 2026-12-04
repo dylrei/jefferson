@@ -23,7 +23,7 @@ MUST work with any approved tool.
 tool can change between sessions.
 
 ### JEF-REQ-0003
-**Status:** Retired: moved to the DevRoot Bootstrap project (ADR), since configuring a Primary Agent's permissions is a generic Learning Agent skill, not Jefferson's own.
+**Status:** Retired. Removed: moved to ADR, as a generic Learning Agent skill.
 
 Once a DevRoot's bootstrap is verified, Jefferson MUST offer to configure the Primary Agent's
 privileges and guardrails.
@@ -32,7 +32,7 @@ privileges and guardrails.
 person's preferences and can prompt often or leave gaps.
 
 ### JEF-REQ-0004
-**Status:** Retired: moved to the DevRoot Bootstrap project (ADR), since configuring a Primary Agent's permissions is a generic Learning Agent skill, not Jefferson's own.
+**Status:** Retired. Removed: moved to ADR, as a generic Learning Agent skill.
 
 Configuring the Primary Agent's privileges and guardrails MUST cover the DevRoot's project settings,
 the agent's grant file, sandboxing, and changes to the person's own user settings. Jefferson MUST
@@ -43,7 +43,7 @@ change.
 person's user settings; files outside the DevRoot are the person's.
 
 ### JEF-REQ-0005
-**Status:** Retired: moved to the DevRoot Bootstrap project (ADR), since configuring a Primary Agent's permissions is a generic Learning Agent skill, not Jefferson's own.
+**Status:** Retired. Removed: moved to ADR, as a generic Learning Agent skill.
 
 Configuring the Primary Agent's privileges and guardrails MUST cover both Claude Code and Mistral
 Vibe, and keep their permissions equivalent.
