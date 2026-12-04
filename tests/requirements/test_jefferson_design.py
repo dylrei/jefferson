@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SKILLS = ROOT / "skills"
 PROFILE = ROOT / "PROFILE.md"
 TOOL_DIRECTORIES = (".claude", ".vibe", ".agents")
-NAMED_SKILL = re.compile(r"the `([a-z0-9-]+)` skill")
+NAMED_SKILL = re.compile(r"`([a-z0-9-]+)`\s+skill")
+FRAMEWORK_SKILL = re.compile(r"framework's\s+`([a-z0-9-]+)`\s+skill")
 
 
 def frontmatter(path: Path) -> dict[str, str]:
@@ -39,8 +40,10 @@ def test_every_skill_has_a_skill_file_with_name_and_description():
 
 @pytest.mark.requirement("JEF-REQ-0001")
 def test_every_skill_the_profile_names_exists():
-    named = set(NAMED_SKILL.findall(PROFILE.read_text(encoding="utf-8")))
-    assert named, "PROFILE.md names no skills"
+    """Every skill PROFILE.md names is in skills/, except those it names as the framework's."""
+    text = PROFILE.read_text(encoding="utf-8")
+    named = set(NAMED_SKILL.findall(text)) - set(FRAMEWORK_SKILL.findall(text))
+    assert named, "PROFILE.md names no skills of its own"
     for name in named:
         assert (SKILLS / name / "SKILL.md").is_file(), f"PROFILE.md names missing skill {name}"
 

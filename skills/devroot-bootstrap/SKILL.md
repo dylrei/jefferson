@@ -135,3 +135,9 @@ reporting a failure.
 
 Your task is done when the Primary Agent's session starts without reporting a failure. Tell the
 person the DevRoot is set up, and that from now on they start work there with `make agent`.
+
+Then offer to configure the Primary Agent's privileges and guardrails with the framework's
+`devroot-permissions` skill, `repos/framework/.agents/skills/devroot-permissions/SKILL.md`, if it
+exists (ADR-DES-0002). If the person accepts, follow it. If they decline, record that as the skill's
+"Record it" step says, so the Primary Agent doesn't offer it again. If they'd rather wait, record
+nothing: the Primary Agent offers it when its next session starts.
