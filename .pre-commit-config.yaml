@@ -1,21 +1,29 @@
 default_install_hook_types: [ pre-commit, commit-msg ]
 repos:
-- repo: https://github.com/astral-sh/ruff-pre-commit
-  # Ruff version.
-  rev: v0.16.7
-  hooks:
-    # Run the linter.
-    - id: ruff-check
-      args: [ --fix ]
-    # Run the formatter.
-    - id: ruff-format
 - repo: local
   hooks:
+    # Every hook runs with `uv run`, as a system hook, and Ruff comes from the project's development
+    # packages (pinned in pyproject.toml and uv.lock), so the hooks download nothing and run inside
+    # an agent's sandbox (DEV-DES-0043).
+    # Run the linter.
+    - id: ruff-check
+      name: ruff check
+      language: system
+      entry: uv run ruff check --fix --force-exclude
+      types_or: [ python, pyi ]
+      require_serial: true
+    # Run the formatter.
+    - id: ruff-format
+      name: ruff format
+      language: system
+      entry: uv run ruff format --force-exclude
+      types_or: [ python, pyi ]
+      require_serial: true
     # Markdown lines at most 100 characters (frontmatter and URL lines exempt).
     - id: markdown-line-length
       name: markdown line length
-      language: python
-      entry: python scripts/md_line_length.py
+      language: system
+      entry: uv run python scripts/md_line_length.py
       types: [markdown]
       # Council transcripts are kept verbatim, without formatting rules, and design artifacts
       # are kept as their authors wrote them (PC-DES-0043).
@@ -23,6 +31,6 @@ repos:
     # A council agent's commits end with its attribution line; people's commits always pass.
     - id: agent-attribution
       name: agent attribution
-      language: python
-      entry: python scripts/agent_attribution.py check-message
+      language: system
+      entry: uv run python scripts/agent_attribution.py check-message
       stages: [ commit-msg ]

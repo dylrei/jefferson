@@ -13,6 +13,7 @@ dev = [
     "pre-commit",
     "pytest",
     "pytest-cov",
+    "ruff==0.16.7",
 ]
 
 [tool.uv]
