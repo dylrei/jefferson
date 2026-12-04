@@ -45,7 +45,9 @@ def test_every_skill_the_profile_names_exists():
     named = set(NAMED_SKILL.findall(text)) - set(FRAMEWORK_SKILL.findall(text))
     assert named, "PROFILE.md names no skills of its own"
     for name in named:
-        assert (SKILLS / name / "SKILL.md").is_file(), f"PROFILE.md names missing skill {name}"
+        assert (SKILLS / name / "SKILL.md").is_file(), (
+            f"PROFILE.md names missing skill {name}"
+        )
 
 
 @pytest.mark.requirement("JEF-REQ-0002")
